@@ -2,6 +2,14 @@
 
 A small, asynchronous translation application for exploring service boundaries and observability. A TypeScript/Express frontend accepts translation requests, a Python worker processes them, and Redis connects the services. The frontend exports traces and metrics to the OpenTelemetry Collector.
 
+## Repository layout
+
+- `code/frontend/` — TypeScript API server, browser UI, and frontend tests.
+- `code/worker/` — Python translation worker and its tests.
+- `code/compose.yml` and `code/compose.dev.yml` — application-only Compose setup.
+- `compose/` — full-stack Compose files and OpenTelemetry, Prometheus, Tempo, Loki, and Grafana configuration.
+- `LICENSE` — project license.
+
 ## Architecture
 
 - **Frontend:** TypeScript, Express, and a browser UI. Provides the translation API and streams results to clients with Server-Sent Events (SSE).
